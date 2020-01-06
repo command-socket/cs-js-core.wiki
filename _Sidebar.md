@@ -1,8 +1,6 @@
 ### [Home](/)
----
 ### [Starter's Guide](Starter's-Guide)
----
-### Reference Documentation
+### Reference Docs
 <details>
 <summary><a href="/command-socket/cs-js-core/wiki/Command">Command</a></summary>
 <ul>
