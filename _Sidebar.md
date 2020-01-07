@@ -1,5 +1,5 @@
-### [Home](/)
-### [Starter's Guide](Starter's-Guide)
+### [Home](/command-socket/cs-js-core/wiki)
+### [Starter's Guide](/command-socket/cs-js-core/wiki/Starter's-Guide)
 ### Reference Docs
 <details>
 <summary><a href="/command-socket/cs-js-core/wiki/Command">Command</a></summary>
@@ -8,5 +8,3 @@
   <li><a href="/command-socket/cs-js-core/wiki/Command#getname"><code>#getName</code></a></li>
   <li><a href="/command-socket/cs-js-core/wiki/Command#execute"><code>#execute</code></a></li>
 </details>
-
----
