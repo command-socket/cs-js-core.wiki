@@ -4,10 +4,12 @@ Welcome to the CommandSocket wiki. Here you'll find individual documentation for
 |:-------------------------|:-----------------------------------------------------------------------|
 | [Home][1]                | You're here now!                                                       |
 | [Starter's Guide][2]     | A quick-start guide to getting going with the CommandSocket framework. |
-| [Development Roadmap][3] | Planned features and changes to the CommandSocket framework.           |
-| [Reference Docs][4]      | A listing of docs for CommandSocket classes.                           |
+| [Q&A][3]                 | General information about the CommandSocket framework and its idioms.  |
+| [Development Roadmap][4] | Planned features and changes to the CommandSocket framework.           |
+| [Reference Docs][5]      | A listing of docs for CommandSocket classes.                           |
 
 [1]: /command-socket/cs-js-core/wiki
 [2]: /command-socket/cs-js-core/wiki/Starter's-Guide
-[3]: /command-socket/cs-js-core/wiki/Development-Roadmap
-[4]: /command-socket/cs-js-core/wiki/Reference-Docs
+[3]: /command-socket/cs-js-core/wiki/Q&A
+[4]: /command-socket/cs-js-core/wiki/Development-Roadmap
+[5]: /command-socket/cs-js-core/wiki/Reference-Docs
