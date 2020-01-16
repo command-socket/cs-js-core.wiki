@@ -34,6 +34,19 @@ The `N` generic type can be specified as a generic argument to the `Command` cla
 
 ---
 
+#### Command Registries
+Command registries are dynamic collections of commands that serve to inform each CommandSocket what commands are available to it. Command registries are formalized in the [`CommandRegistry`](/command-socket/cs-js-core/wiki/CommandRegistry) class, and has such methods as `#addCommands`, `#hasCommand`, and `#getCommand` which are mostly self-explanatory.
+
+```typescript
+let commandSocketOrServer: CommandSocket | CommandSocketServer = /* init */;
+
+commandSocketOrServer.getCommandRegistry().addCommands(new MyCommand());
+
+// We can now call MyCommand on this CommandSocket or CommandSocketServer!
+```
+
+---
+
 #### Command Sets & Command Structures
 Command sets are pretty self-explanatory -- they are sets of commands for CommandSockets to utilize. Command sets are formalized in the [`CommandSet`](/command-socket/cs-js-core/wiki/CommandSet) interface. That interface looks something like the following:
 
@@ -83,12 +96,6 @@ let myCommandSet: CommandSet = {
 If you're wondering why the command names/identifiers have all been prefixed with `my-command-set`, this is because of the importance of namespacing (link needed), but we'll return to that later.
 
 **Please note** that these classes have _nothing to do_ with internally informing the CommandSocket framework as to what commands actually exist, and what those commands' parameter types and return types are. These classes are merely meant as contracts between API designers and API users that can be directly used with TypeScript's generics system to securely typecheck the commands that are being called between CommandSockets. **It is your duty as the API developer** to keep your API's command set up-to-date with the actual commands that you are registering with your CommandSockets.
-
----
-
-#### Command Registries
-
-
 
 ## Creating the Server
 OK, it's time to create the CommandSocket server! To do so, all we have to do it create a new instance of `CommandSocketServer` from the [`@command-socket/server`](/command-socket/cs-js-server) package.
