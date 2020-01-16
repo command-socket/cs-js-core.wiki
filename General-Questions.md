@@ -77,4 +77,4 @@ So to answer the original question, a CommandSocket API is a means by which deve
 ## Q: What is namespacing in the context of CommandSockets, and why is it important?
 'Namespacing', in the context of CommandSockets, refers to the practice of forming command identifiers in such as way as to avoid naming collisions between similar commands from different command sets.
 
-Take, for example, 
+TODO
