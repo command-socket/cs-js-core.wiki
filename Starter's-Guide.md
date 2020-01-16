@@ -14,7 +14,7 @@ Before we get started, we need to go over a couple of important key concepts of 
 #### Commands
 First off, we have _commands_. Commands are the most important piece of the puzzle, and the [`Command`](/command-socket/cs-js-core/wiki/Command) interface is going to be the one that you will probably be implementing the most. A CommandSocket `Command` is a structure for defining executable code segments that have well defined inputs and outputs. 
 
-Every `Command` implementation has an [`#execute`](/command-socket/cs-js-core/wiki/Command#getname) function as a part of its definition. The interface's `#execute` member is defined as follows:
+Every `Command` implementation has an [`#execute`](/command-socket/cs-js-core/wiki/Command#execute) function as a part of its definition. The interface's `#execute` member is defined as follows:
 
 ```typescript
 execute(params: C["params"], context: CommandSocket): Promise<C["return"]>;
@@ -24,7 +24,13 @@ Let's clarify a couple things about this function signature...
 
 First off, the `params: C["params"]` and `Promise<C["return"]>` part. Don't worry too much about exactly what the type of the generic type `C` is. All you need to know for now is that the `params` parameter is of a type that can be defined for each individual `Command` implementation, and the same goes for the return type of the function, although said return type does always need to be a [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). That said, the generic type of the `Promise` can be specified.
 
-Commands also have a simple `#getName` 
+Commands also have a simple [`#getName`](/command-socket/cs-js-core/wiki/Command#getname) method to implement that should simply return the full command identifier.
+
+```typescript
+getName(): N;
+```
+
+The `N` generic type can be specified as a generic argument to the `Command` class just to provide some additional type-checking power, but can also be easily omitted for `N` to default to the type `string`.
 
 ---
 
@@ -76,7 +82,7 @@ let myCommandSet: CommandSet = {
 
 If you're wondering why the command names/identifiers have all been prefixed with `my-command-set`, this is because of the importance of namespacing (link needed), but we'll return to that later.
 
-**Please note** that these classes have _nothing to do_ with internally informing the CommandSocket framework as to what commands actually exist, and what those commands' parameter types and return types are. These classes are merely meant as contracts between API designers and API users that can be directly used with TypeScript's generics system to securely typecheck the commands that are being called between CommandSockets. **It is your duty as the API developer** to keep your API's command sets up-to-date with the actual commands that you are registering with your CommandSockets.
+**Please note** that these classes have _nothing to do_ with internally informing the CommandSocket framework as to what commands actually exist, and what those commands' parameter types and return types are. These classes are merely meant as contracts between API designers and API users that can be directly used with TypeScript's generics system to securely typecheck the commands that are being called between CommandSockets. **It is your duty as the API developer** to keep your API's command set up-to-date with the actual commands that you are registering with your CommandSockets.
 
 ---
 
