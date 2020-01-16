@@ -1,6 +1,6 @@
 ### [Home](/command-socket/cs-js-core/wiki)
 ### [Starter's Guide](/command-socket/cs-js-core/wiki/Starter's-Guide)
-### [Q&A](/command-socket/cs-js-core/wiki/Q&A)
+### [General Questions](/command-socket/cs-js-core/wiki/General-Questions)
 ### [Development Roadmap](/command-socket/cs-js-core/wiki/Development-Roadmap)
 ---
 ### Reference Docs
