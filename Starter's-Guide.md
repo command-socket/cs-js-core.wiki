@@ -110,7 +110,15 @@ import { CommandSocketServer } from "@command-socket/server";
 let server: CommandSocketServer = new CommandSocketServer(3849);
 ```
 
-Now, we can also optionally specify the LCS (local command set) and RCS (remote command set) of our `CommandSocketServer` as generic arguments upon initialization. Both of these generic arguments must implement the `CommandSet` interface. If we wish to do so, those generic arguments can be passed as follows:
+Now, we can also optionally specify the LCS (local command set) and RCS (remote command set) of our `CommandSocketServer` as generic arguments upon initialization. Both of these generic arguments must implement the `CommandSet` interface. 
+
+The **LCS** (local command set) contains information about the commands that are* available locally. This is to say that the commands that are specified in the LCS can be executed by the remotely connected CommandSocket on the local CommandSocket.
+
+The **RCS** (remote command set) is the opposite, and therefore contains information about the commands that are* available on the remote CommandSocket
+
+* read: _should be_
+
+If we wish to use generics, we can do so as follows:
 
 ```typescript
 // Initialize the CommandSocketServer with generic arguments.
