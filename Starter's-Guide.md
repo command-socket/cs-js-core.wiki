@@ -3,7 +3,8 @@ This guide will serve as a short and sweet introduction to the CommandSocket fra
 ## Table of Contents
  - [Before Getting Started](#getting-started)
      - [Commands](#commands)
-     - [Command Sets](#command-sets)
+     - [Command Sets & Command Structures](#command-sets--command-structures)
+     - [Command Registries](#command-registries)
  - [Creating the Server](#creating-the-server)
  - [Creating the Client](#creating-the-client)
 
@@ -11,9 +12,9 @@ This guide will serve as a short and sweet introduction to the CommandSocket fra
 Before we get started, we need to go over a couple of important key concepts of the CommandSocket framework. 
 
 #### Commands
-First off, we have _commands_. Commands are the most important piece of the puzzle, and the [`Command`](https://github.com/command-socket/cs-js-core/wiki/Command) interface is going to be the one that you will probably be implementing the most. A CommandSocket `Command` is a structure for defining executable code segments that have well defined inputs as well as outputs. 
+First off, we have _commands_. Commands are the most important piece of the puzzle, and the [`Command`](/command-socket/cs-js-core/wiki/Command) interface is going to be the one that you will probably be implementing the most. A CommandSocket `Command` is a structure for defining executable code segments that have well defined inputs and outputs. 
 
-Every `Command` implementation has an `#execute` function as a part of its definition. The interface's `#execute` member is defined as follows:
+Every `Command` implementation has an [`#execute`](/command-socket/cs-js-core/wiki/Command#getname) function as a part of its definition. The interface's `#execute` member is defined as follows:
 
 ```typescript
 execute(params: C["params"], context: CommandSocket): Promise<C["return"]>;
@@ -21,11 +22,61 @@ execute(params: C["params"], context: CommandSocket): Promise<C["return"]>;
 
 Let's clarify a couple things about this function signature...
 
-First off, the `params: C["params"]` and `Promise<C["return"]>` part. Don't worry too much about exactly what the type of the generic type `C` is. All you need to know is that the `params` parameter is of a type that can be defined for each individual `Command` implementation, and the same goes for the return type of the function, although said return type does always need to be a [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). That said, the generic type of the `Promise` can be specified.
+First off, the `params: C["params"]` and `Promise<C["return"]>` part. Don't worry too much about exactly what the type of the generic type `C` is. All you need to know for now is that the `params` parameter is of a type that can be defined for each individual `Command` implementation, and the same goes for the return type of the function, although said return type does always need to be a [`Promise`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). That said, the generic type of the `Promise` can be specified.
+
+Commands also have a simple `#getName` 
 
 ---
 
-#### Command Sets
+#### Command Sets & Command Structures
+Command sets are pretty self-explanatory -- they are sets of commands for CommandSockets to utilize. Command sets are formalized in the [`CommandSet`](/command-socket/cs-js-core/wiki/CommandSet) interface. That interface looks something like the following:
+
+```typescript
+interface CommandSet {
+    [commandName: string]: CommandStructure;
+}
+```
+
+In case you're not familiar with TypeScript's [indexable types](https://www.typescriptlang.org/docs/handbook/interfaces.html#indexable-types), what this interface is specifying is that for any objects that implement this interface, that object's members must all have string (not number) identifiers, and must each be of type `CommandStructure`.
+
+Now, command _structures_ are somewhat less self-explanatory, but equally as simple. Command structures are used to specify the parameter type(s) and return type for a given `Command`. They are formalized in the [`CommandStructure`](/command-socket/cs-js-core/wiki/CommandStructure) interface, which looks like:
+
+```typescript
+interface CommandStructure {
+    readonly params: any;
+    readonly return: any;
+}
+```
+
+These two interfaces, `CommandSet` and `CommandStructure` are used in combination to specify to other developers using the CommandSocket framework (in particular, those developers hoping to use the CommandSocket API you are publishing!) what commands are available to them, and what the inputs and outputs of those commands should look like.
+
+As an example, here's what a simple command set might look like for a CommandSocket that performs certain math and logic operations:
+
+```typescript
+let myCommandSet: CommandSet = {
+    "my-command-set sum": {
+        params: number[],
+        return: number
+    },
+    "my-command-set xor": {
+        params: [boolean[], boolean[]],
+        return: boolean[]
+    },
+    "my-command-set stats": {
+        params: number[],
+        return: {
+            mean: number,
+            median: number,
+            mode: number,
+            stdDev: number
+        }
+    }
+}
+```
+
+If you're wondering why the command names/identifiers have all been prefixed with `my-command-set`, this is because of the importance of namespacing (link needed), but we'll return to that later.
+
+**Please note** that these classes have _nothing to do_ with internally informing the CommandSocket framework as to what commands actually exist, and what those commands' parameter types and return types are. These classes are merely meant as contracts between API designers and API users that can be directly used with TypeScript's generics system to securely typecheck the commands that are being called between CommandSockets. **It is your duty as the API developer** to keep your API's command sets up-to-date with the actual commands that you are registering with your CommandSockets.
 
 ---
 
@@ -34,7 +85,7 @@ First off, the `params: C["params"]` and `Promise<C["return"]>` part. Don't worr
 
 
 ## Creating the Server
-OK, it's time to create the CommandSocket server! To do so, all we have to do it create a new instance of `CommandSocketServer` from the [`@command-socket/server`](https://github.com/command-socket/cs-js-server) package.
+OK, it's time to create the CommandSocket server! To do so, all we have to do it create a new instance of `CommandSocketServer` from the [`@command-socket/server`](/command-socket/cs-js-server) package.
 
 The constructor for the `CommandSocketServer` class takes one argument: the port on which the server should be started.
 
