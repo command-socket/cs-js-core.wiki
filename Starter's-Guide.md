@@ -3,8 +3,8 @@ This guide will serve as a short and sweet introduction to the CommandSocket fra
 ## Table of Contents
  - [Before Getting Started](#getting-started)
      - [Commands](#commands)
-     - [Command Sets & Command Structures](#command-sets--command-structures)
      - [Command Registries](#command-registries)
+     - [Command Sets & Command Structures](#command-sets--command-structures)
  - [Creating the Server](#creating-the-server)
  - [Creating the Client](#creating-the-client)
 
@@ -116,7 +116,7 @@ The **LCS** (local command set) contains information about the commands that are
 
 The **RCS** (remote command set) is the opposite, and therefore contains information about the commands that are* available on the remote CommandSocket
 
-* read: _should be_
+##### Please read: _should be_. This behavior is more closely covered in the section on [Command Sets & Command Structures](#command-sets--command-structures).
 
 If we wish to use generics, we can do so as follows:
 
