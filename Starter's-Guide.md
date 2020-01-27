@@ -116,7 +116,7 @@ The **LCS** (local command set) contains information about the commands that are
 
 The **RCS** (remote command set) is the opposite, and therefore contains information about the commands that are* available on the remote CommandSocket
 
-##### Please read: _should be_. This behavior is more closely covered in the section on [Command Sets & Command Structures](#command-sets--command-structures).
+##### * Please read: _should be_. This behavior is more closely covered in the section on [Command Sets & Command Structures](#command-sets--command-structures).
 
 If we wish to use generics, we can do so as follows:
 
@@ -128,3 +128,4 @@ let server: CommandSocketServer<MyLCS, MyRCS> = new CommandSocketServer(3849);
 In case you missed the intro to command sets, you can find that above, under [_Command Sets & Command Structures_](#command-sets--command-structures).
 
 ## Creating the Client
+Now that we have our server ready, we can go ahead and create our CommandSocket client.
