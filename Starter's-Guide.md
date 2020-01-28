@@ -140,7 +140,7 @@ Now, when I said that:
 I lied by omission - the `CommandSocketServer` class actually takes _two_ arguments, the second parameter being a pre-initialized `CommandRegistry`. In this guide we haven't actually covered how to do this yet though, but we will (after learning how to initialize the client (which also actually has the same second parameter))! If you'd rather skip to the section on creating and adding CommandRegistries first, you can find that here: **LINK**
 
 ## Creating the Client
-Now that we have our server ready, we can go ahead and create our CommandSocket client.
+Now that we have our server ready, we can go ahead and create our CommandSocket client. There are clients available for the two big environments: NodeJS ([`@command-socket/node-client`](https://github.com/command-socket/cs-js-node-client)) and the browser ([`@command-socket/browser-client`](https://github.com/command-socket/cs-js-browser-client)). But don't worry, both of these clients work in the _exact_ same way, expose the same methods, and are overall interchangeable so long as they are used in their supported environment.
 
 ```typescript
 // Import the CommandSocket server package:
