@@ -7,6 +7,10 @@ This guide will serve as a short and sweet introduction to the CommandSocket fra
      - [Command Sets & Command Structures](#command-sets--command-structures)
  - [Creating the Server](#creating-the-server)
  - [Creating the Client](#creating-the-client)
+ - [Creating & Utilizing Command Registries](#) **TODO**
+ - [Invoking Commands on the Server](#) **TODO**
+ - [Invoking Commands on the Client](#) **TODO**
+ - [Managing Clients](#) **TODO**
 
 ## Before Getting Started
 Before we get started, we need to go over a couple of important key concepts of the CommandSocket framework. 
@@ -127,5 +131,25 @@ let server: CommandSocketServer<MyLCS, MyRCS> = new CommandSocketServer(3849);
 
 In case you missed the intro to command sets, you can find that above, under [_Command Sets & Command Structures_](#command-sets--command-structures).
 
+#### A Quick Note:
+
+Now, when I said that:
+
+> The constructor for the `CommandSocketServer` class takes one argument...
+
+I lied by omission - the `CommandSocketServer` class actually takes _two_ arguments, the second parameter being a pre-initialized `CommandRegistry`. In this guide we haven't actually covered how to do this yet though, but we will (after learning how to initialize the client (which also actually has the same second parameter))! If you'd rather skip to the section on creating and adding CommandRegistries first, you can find that here: **LINK**
+
 ## Creating the Client
 Now that we have our server ready, we can go ahead and create our CommandSocket client.
+
+```typescript
+// Import the CommandSocket server package:
+import { CommandSocket as CommandSocketClient } from "@command-socket/browser-client";
+
+const PORT: number = 3849;
+const HOST: string = "localhost";
+const WS_ADDRESS: string = "ws://" + HOST + ":" + PORT;
+
+// Create a new instance of the CommandSocketServer class, starting on port 3849:
+let client: CommandSocketClient = new CommandSocketClient(WS_ADDRESS);
+```
