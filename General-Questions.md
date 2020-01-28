@@ -2,6 +2,7 @@
  - [At a high level, how does the CommandSocket framework actually work?](#q-at-a-high-level-how-does-the-commandsocket-framework-actually-work)
  - [What is a CommandSocket API, and why is it better than something like an HTTP-based API?](#q-what-is-a-commandsocket-api-and-why-is-it-better-than-something-like-an-http-based-api)
  - [What is namespacing in the context of CommandSockets, and why is it important?](#q-what-is-namespacing-in-the-context-of-commandsockets-and-why-is-it-important)
+ - [What is the difference between Command Sets and Command Registries?](#q-what-is-the-difference-between-command-sets-and-command-registries)
 
 ---
 
@@ -76,5 +77,9 @@ So to answer the original question, a CommandSocket API is a means by which deve
 
 ## Q: What is namespacing in the context of CommandSockets, and why is it important?
 'Namespacing', in the context of CommandSockets, refers to the practice of forming command identifiers in such as way as to avoid naming collisions between similar commands from different command sets.
+
+TODO
+
+## Q: What is the difference between Command Sets and Command Registries?
 
 TODO
