@@ -7,10 +7,10 @@ This guide will serve as a short and sweet introduction to the CommandSocket fra
      - [Command Sets & Command Structures](#command-sets--command-structures)
  - [Creating the Server](#creating-the-server)
  - [Creating the Client](#creating-the-client)
- - [Creating & Utilizing Command Registries](#) **TODO**
- - [Invoking Commands on the Server](#) **TODO**
- - [Invoking Commands on the Client](#) **TODO**
- - [Managing Clients](#) **TODO**
+ - [Creating & Utilizing Command Registries](#creating--utilizing-command-registries) **TODO**
+ - [Invoking Commands on the Server](#invoking-commands-on-the-server) **TODO**
+ - [Invoking Commands on the Client](#invoking-commands-on-the-client) **TODO**
+ - [Managing Clients](#managing-clients) **TODO**
 
 ## Before Getting Started
 Before we get started, we need to go over a couple of important key concepts of the CommandSocket framework. 
