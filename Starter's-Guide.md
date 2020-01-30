@@ -97,7 +97,7 @@ let myCommandSet: CommandSet = {
 }
 ```
 
-If you're wondering why the command names/identifiers have all been prefixed with `my-command-set`, this is because of the importance of namespacing (link needed), but we'll return to that later.
+If you're wondering why the command names/identifiers have all been prefixed with `my-command-set`, this is because of the importance of [namespacing](/command-socket/cs-js-core/wiki/General-Questions#q-what-is-namespacing-in-the-context-of-commandsockets-and-why-is-it-important), but we'll return to that later.
 
 **Please note** that these classes have _nothing to do_ with internally informing the CommandSocket framework as to what commands actually exist, and what those commands' parameter types and return types are. These classes are merely meant as contracts between API designers and API users that can be directly used with TypeScript's generics system to securely typecheck the commands that are being called between CommandSockets. **It is your duty as the API developer** to keep your API's command set up-to-date with the actual commands that you are registering with your CommandSockets.
 
@@ -137,7 +137,7 @@ Now, when I said that:
 
 > The constructor for the `CommandSocketServer` class takes one argument...
 
-I lied by omission - the `CommandSocketServer` class actually takes _two_ arguments, the second parameter being a pre-initialized `CommandRegistry`. In this guide we haven't actually covered how to do this yet though, but we will (after learning how to initialize the client (which also actually has the same second parameter))! If you'd rather skip to the section on creating and adding CommandRegistries first, you can find that here: **LINK**
+I lied by omission - the `CommandSocketServer` class actually takes _two_ arguments, the second parameter being a pre-initialized `CommandRegistry`. In this guide we haven't actually covered how to do this yet though, but we will (after learning how to initialize the client (which also actually has the same second parameter))! If you'd rather skip to the section on creating and adding CommandRegistries, you can find that here: **LINK**
 
 ## Creating the Client
 Now that we have our server ready, we can go ahead and create our CommandSocket client. There are clients available for the two big environments: NodeJS ([`@command-socket/node-client`](https://github.com/command-socket/cs-js-node-client)) and the browser ([`@command-socket/browser-client`](https://github.com/command-socket/cs-js-browser-client)). But don't worry, both of these clients work in the _exact_ same way, expose the same methods, and are overall interchangeable so long as they are used in their supported environment.
@@ -153,3 +153,15 @@ const WS_ADDRESS: string = "ws://" + HOST + ":" + PORT;
 // Create a new instance of the CommandSocketServer class, starting on port 3849:
 let client: CommandSocketClient = new CommandSocketClient(WS_ADDRESS);
 ```
+
+Note that we can also specify a local and remote Command Set like we can with a CommandSocket server.
+
+```typescript
+// Initialize the CommandSocketClient with generic arguments.
+let client: CommandSocketClient<MyLCS, MyRCS> = new CommandSocketClient(WS_ADDRESS);
+```
+
+The `CommandSocketClient` will connect immediately on initialization.
+
+## Creating & Utilizing Command Registries
+OK, now that 
