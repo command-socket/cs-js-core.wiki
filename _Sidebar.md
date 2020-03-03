@@ -10,4 +10,5 @@
   <li><a href="/command-socket/cs-js-core/wiki/Command#command"><code>Command</code></a></li>
   <li><a href="/command-socket/cs-js-core/wiki/Command#getname"><code>#getName</code></a></li>
   <li><a href="/command-socket/cs-js-core/wiki/Command#execute"><code>#execute</code></a></li>
+</ul>
 </details>
